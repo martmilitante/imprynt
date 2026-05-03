@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* CMY Vibrant Print Palette */
+  --background: #ffffff;
+  --foreground: #1a1a2e;
+  --card: #ffffff;
+  --card-foreground: #1a1a2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a2e;
+  --primary: #00bcd4;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f6fa;
+  --secondary-foreground: #1a1a2e;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #d81b60;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #e5e7eb;
+  --input: #f5f6fa;
+  --ring: #00bcd4;
+  --chart-1: #00bcd4;
+  --chart-2: #d81b60;
+  --chart-3: #fdd835;
+  --chart-4: #9c27b0;
+  --chart-5: #ff6f00;
+  --radius: 0.75rem;
+  --sidebar: #f5f6fa;
+  --sidebar-foreground: #1a1a2e;
+  --sidebar-primary: #00bcd4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f6fa;
+  --sidebar-accent-foreground: #1a1a2e;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #00bcd4;
+}
+
+.dark {
+  --background: #0f0f14;
+  --foreground: #f0f0f5;
+  --card: #1a1a2e;
+  --card-foreground: #f0f0f5;
+  --popover: #1a1a2e;
+  --popover-foreground: #f0f0f5;
+  --primary: #00e5ff;
+  --primary-foreground: #0f0f14;
+  --secondary: #252535;
+  --secondary-foreground: #f0f0f5;
+  --muted: #252535;
+  --muted-foreground: #9ca3af;
+  --accent: #f06292;
+  --accent-foreground: #0f0f14;
+  --destructive: #ef4444;
+  --border: #2a2a3e;
+  --input: #252535;
+  --ring: #00e5ff;
+  --chart-1: #00e5ff;
+  --chart-2: #f06292;
+  --chart-3: #fff176;
+  --chart-4: #ce93d8;
+  --chart-5: #ffcc02;
+  --sidebar: #1a1a2e;
+  --sidebar-foreground: #f0f0f5;
+  --sidebar-primary: #00e5ff;
+  --sidebar-primary-foreground: #0f0f14;
+  --sidebar-accent: #252535;
+  --sidebar-accent-foreground: #f0f0f5;
+  --sidebar-border: #2a2a3e;
+  --sidebar-ring: #00e5ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* ──────────────────────────────────────────────────
+     CMY Vibrant Print Color Utilities
+     Cyan:    #00bcd4
+     Magenta: #d81b60
+     Yellow:  #fdd835
+     Black:   #1a1a2e
+  ────────────────────────────────────────────────── */
+
+  /* Cards */
+  .cmy-card {
+    background: #ffffff;
+    border: 1.5px solid #e5e7eb;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+  .cmy-card-cyan    { border-top: 4px solid #00bcd4; }
+  .cmy-card-magenta { border-top: 4px solid #d81b60; }
+  .cmy-card-yellow  { border-top: 4px solid #fdd835; }
+
+  /* Icon containers */
+  .icon-cyan    { background: #e0f7fa; color: #006978; }
+  .icon-magenta { background: #fce4ec; color: #b0003a; }
+  .icon-yellow  { background: #fffde7; color: #c79100; }
+
+  /* Stat badges */
+  .stat-cyan    { background: #e0f7fa; color: #006978; }
+  .stat-magenta { background: #fce4ec; color: #b0003a; }
+  .stat-yellow  { background: #fffde7; color: #c79100; }
+
+  /* Buttons */
+  .btn-cyan {
+    background: #00bcd4;
+    color: #ffffff;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn-cyan:hover  { background: #0097a7; }
+  .btn-cyan:active { transform: translateY(1px); }
+
+  .btn-magenta {
+    background: #d81b60;
+    color: #ffffff;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn-magenta:hover  { background: #b0003a; }
+  .btn-magenta:active { transform: translateY(1px); }
+
+  .btn-yellow {
+    background: #fdd835;
+    color: #1a1a2e;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn-yellow:hover  { background: #f9a825; }
+  .btn-yellow:active { transform: translateY(1px); }
+
+  .btn-dark {
+    background: #1a1a2e;
+    color: #ffffff;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn-dark:hover  { background: #2d2d44; }
+  .btn-dark:active { transform: translateY(1px); }
+
+  .btn-outline-dark {
+    background: transparent;
+    border: 2px solid #1a1a2e;
+    color: #1a1a2e;
+    transition: all 0.15s ease;
+  }
+  .btn-outline-dark:hover { background: #1a1a2e; color: #ffffff; }
+
+  /* Input */
+  .cmy-input {
+    background: #f5f6fa;
+    border: 1.5px solid #e5e7eb;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cmy-input:focus {
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.15);
+  }
+}
